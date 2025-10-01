@@ -1,107 +1,118 @@
-# EXERCISE 1: 
+# Problem Statement on Design Patterns & Smart Office Management System
 
-# Problem Statement on Design patterns
+## Overview
+This repository contains two exercises that demonstrate the use of **Behavioural, Creational, and Structural Design Patterns** in Java.  
+These exercises provide real-world examples to help understand how different design patterns work together to create scalable, reusable, and maintainable software.
 
-This exercise consists of six different use cases related to Stocks for better understanding of the Behavioural, Creational and Structural Design Patterns.
+---
 
-## Behavioral Pattern
+## Exercise 1: Design Patterns in Stock Market Use Cases
+This exercise consists of six use cases related to stocks to better understand **Behavioural, Creational, and Structural Design Patterns**.
+
+### Behavioral Patterns  
 Assignment of responsibilities between objects.
 
-### 1. Observer Pattern
-- It is used to notify the customers (observers), when the stock prices are updated
-    
-### 2. Iterator Pattern
-- It is used to iterate over a collection of stock items
+1. **Observer Pattern**:
+   - Notifies customers (observers) when stock prices are updated.
+   - Helps in dynamic communication between stock price publishers and subscribers.
 
-## Creational Pattern
-Makes sytem independent of how its objects are created, composed and represented.
+2. **Iterator Pattern**:
+   - Used to iterate over a collection of stock items.
+   - Allows accessing elements without exposing the underlying representation.
 
-### 1. Singleton Pattern
-- Ensures that only one instance of StockMarket class exists
+### Creational Patterns  
+Makes the system independent of how objects are created, composed, and represented.
 
-### 2. Factory Pattern
-- Allows subclass to alter type of stocks that will be created by resusing existing components
+1. **Singleton Pattern**:
+   - Ensures only one instance of the `StockMarket` class exists.
+   - Provides a global point of access.
 
-## Structural Pattern
+2. **Factory Pattern**:
+   - Allows creation of different types of stock objects by reusing existing components.
+   - Improves scalability and flexibility in object creation.
+
+### Structural Patterns  
 Assemble objects and classes into larger structures to achieve multiple goals.
 
-### 1. Adapter Pattern 
-- It is used to convert Stock prices from type String to Double (incompatible interfaces)
+1. **Adapter Pattern**:
+   - Converts stock prices from type `String` to `Double`.
+   - Handles incompatible interfaces.
 
-### 2. Bridge Pattern
-- It is used to display stocks in different formats by splitting as abstraction and implementation
+2. **Bridge Pattern**:
+   - Separates abstraction and implementation to display stocks in different formats.
+   - Improves flexibility in presentation layers.
 
-# Exercise 2:
+---
 
-# Problem Statement for Mini Projects
+## Exercise 2: Smart Office Management System
+A console-based application to manage a smart office facility.  
+The system handles conference room booking, occupancy detection, and automated control of air conditioning and lighting based on occupancy.
 
-# Smart Office Management System
+### Features
+- **Office Configuration**:
+  - Configure the number of conference rooms and their names.
+  - Ensures a single configuration instance using the Singleton pattern.
 
-A console-based application to manage a smart office facility. The system should handle conference room bookings, occupancy 
-detection, and automate the control of air conditioning and lighting based on room occupancy. 
+- **Room Booking & Cancellation**:
+  - Book and cancel conference room reservations.
+  - Automatically release unoccupied rooms after 5 minutes.
 
-## Features
+- **Occupancy Detection**:
+  - Detects room occupancy using sensors.
+  - Notifies observers (lights and AC) to turn on/off based on occupancy.
 
-1. **Office Configuration**:
-   - Configure the number of conference rooms and their names.
-   - Ensures a single instance of the office configuration using the Singleton pattern.
+- **Automated Control**:
+  - Automatically controls lights and air conditioning based on occupancy.
 
-2. **Room Booking and Cancellation**:
-   - Book and cancel bookings for conference rooms.
-   - Automatically release unoccupied rooms after 5 minutes.
-
-3. **Occupancy Detection**:
-   - Detects room occupancy using sensors.
-   - Notifies observers (lights and AC) to turn on/off based on occupancy status.
-
-4. **Automated Control**:
-   - Automatically controls lights and air conditioning based on room occupancy.
+---
 
 ## Design Patterns Used
 
 1. **Singleton Pattern**:
-   - Ensures only one instance of the office configuration exists throughout the application.
+   - Ensures only one instance of the office configuration exists.
 
 2. **Observer Pattern**:
    - Manages the relationship between rooms and their sensors (occupancy sensor, light controller, air conditioning controller).
-   - Room is the observable class, and the controllers and sensors are observers.
+   - `Room` is the observable class, and controllers/sensors are observers.
 
 3. **Command Pattern**:
-   - Encapsulates booking, cancellation, and status update logic in methods, allowing for flexible and extendable operations.
+   - Encapsulates booking, cancellation, and status update logic into commands.
+   - Improves flexibility and maintainability.
+
+---
 
 ## Class Descriptions
 
-**Observer.java**
+**Observer.java**  
 - Defines the Observer interface with an update method.
 
-**Sensor.java**
+**Sensor.java**  
 - Implements the Observer interface for sensors.
 
-**ControlSystem.java**
+**ControlSystem.java**  
 - Implements the Observer interface for control systems like AC and lights.
 
-**Room.java**
+**Room.java**  
 - Represents a room with methods for booking, occupancy, and notifying observers.
 
-**SmartOffice.java**
+**SmartOffice.java**  
 - Singleton class that manages the configuration and operations of the office facility.
 
-**Command.java**
+**Command.java**  
 - Defines the Command interface with an execute method.
 
-**ConfigureRoomsCommand.java**
+**ConfigureRoomsCommand.java**  
 - Command to configure the number of rooms.
 
-**SetRoomCapacityCommand.java**
+**SetRoomCapacityCommand.java**  
 - Command to set the capacity of a specific room.
 
-**BookRoomCommand.java**
+**BookRoomCommand.java**  
 - Command to book a room.
 
-**CancelBookingCommand.java**
+**CancelBookingCommand.java**  
 - Command to cancel a room booking.
 
-**AddOccupantsCommand.java**
+**AddOccupantsCommand.java**  
 - Command to add occupants to a room.
-
 
